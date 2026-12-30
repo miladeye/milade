@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Anime Editing | Milad"
+  description="Anime editing by Milad: rhythm, color, sound and visual effects."
+  active="editing"
+>
+  <section class="sub-hero">
+    <a class="back-link" href={base}>← Back home</a>
+    <p class="kicker">Window 02 · Anime Editing</p>
+    <h1>Cutting anime to its <span class="grad">heartbeat</span>.</h1>
+    <p class="lead">
+      Editing, for me, is about feeling. I take scenes I love and rebuild them around a rhythm: matching cuts to a
+      beat, shaping color, and layering sound and effects until the whole piece has a pulse of its own.
+    </p>
+    <div class="focus-grid">
+      <div class="focus-item">
+        <h3>Rhythm &amp; Flow</h3>
+        <p>Finding the timing that makes a cut hit exactly when it should.</p>
+      </div>
+      <div class="focus-item">
+        <h3>Color &amp; Mood</h3>
+        <p>Grading and transitions that pull the viewer into the scene.</p>
+      </div>
+      <div class="focus-item">
+        <h3>Sound &amp; Effects</h3>
+        <p>Syncing audio, shakes and overlays to amplify the emotion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slots-section">
+    <p class="section-label">Selected edits</p>
+    <h2>Edit work</h2>
+    <div class="slots">
+      <article class="slot">
+        <div class="slot-visual">Edit preview coming soon</div>
+        <div class="slot-body">
+          <h3>Edit 01</h3>
+          <p>Space reserved for a featured anime edit.</p>
+        </div>
+      </article>
+      <article class="slot">
+        <div class="slot-visual">Edit preview coming soon</div>
+        <div class="slot-body">
+          <h3>Edit 02</h3>
+          <p>Space reserved for another edit or short-form clip.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Motion Design | Milad"
+  description="Motion design by Milad: kinetic typography, transitions and animated graphics."
+  active="motion"
+>
+  <section class="sub-hero">
+    <a class="back-link" href={base}>← Back home</a>
+    <p class="kicker">Window 03 · Motion Design</p>
+    <h1>Design that <span class="grad-cyan">moves</span> with intention.</h1>
+    <p class="lead">
+      Motion design is where graphics gain energy. I'm exploring how type, shapes and transitions can move with
+      purpose, guiding the eye and giving an idea a personality beyond a still frame.
+    </p>
+    <div class="focus-grid">
+      <div class="focus-item">
+        <h3>Kinetic Type</h3>
+        <p>Typography in motion: pacing, weight and timing that carry meaning.</p>
+      </div>
+      <div class="focus-item">
+        <h3>Transitions</h3>
+        <p>Creative ways to move from one shot or idea to the next.</p>
+      </div>
+      <div class="focus-item">
+        <h3>Animated Graphics</h3>
+        <p>Shapes, logos and visual elements that come alive on screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slots-section">
+    <p class="section-label">Selected experiments</p>
+    <h2>Motion work</h2>
+    <div class="slots">
+      <article class="slot">
+        <div class="slot-visual">Motion preview coming soon</div>
+        <div class="slot-body">
+          <h3>Motion 01</h3>
+          <p>Space reserved for a kinetic typography piece.</p>
+        </div>
+      </article>
+      <article class="slot">
+        <div class="slot-visual">Motion preview coming soon</div>
+        <div class="slot-body">
+          <h3>Motion 02</h3>
+          <p>Space reserved for a transition or graphic animation study.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+}
+
+const { title, description, active = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+const nav = [
+  { id: 'home', label: 'Home', href: base },
+  { id: '3d', label: '3D Art', href: `${base}3d/` },
+  { id: 'editing', label: 'Editing', href: `${base}editing/` },
+  { id: 'motion', label: 'Motion Design', href: `${base}motion-design/` },
+  { id: 'work', label: 'Past Work', href: `${base}work/` },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070810" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href={base}>Milad<span>.</span></a>
+      <nav class="site-nav" aria-label="Main">
+        {nav.map((item) => (
+          <a href={item.href} class={active === item.id ? 'active' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Milad. Built with <span class="heart">♥</span> and Astro.</span>
+      <span>3D art · Anime editing · Motion design</span>
+    </footer>
+  </body>
+</html>

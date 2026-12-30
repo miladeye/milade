@@ -1,299 +1,143 @@
 ---
-const base = import.meta.env.BASE_URL;
-const works = [
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+const windows = [
   {
-    title: 'هنر سه‌بعدی',
-    desc: 'مدل‌سازی، متریال و رندر صحنه‌هایی که توی ذهنمه.',
-    tag: '3D Art',
+    title: '3D Art',
+    file: '3d-art.window',
+    icon: '◈',
+    href: `${base}3d/`,
+    desc: 'Building scenes from nothing: modeling, materials, lighting and renders with depth, mood and a point of view.',
+    tags: ['Modeling', 'Look development', 'Lighting', 'Rendering'],
   },
   {
-    title: 'تدوین انیمه',
-    desc: 'ادیت ریتمیک، رنگ و جلوه‌هایی که صحنه رو زنده می‌کنه.',
-    tag: 'Anime Edit',
+    title: 'Anime Editing',
+    file: 'anime-editing.window',
+    icon: '✂',
+    href: `${base}editing/`,
+    desc: 'Cutting anime to its heartbeat. Rhythm, color, sound and effects that turn favorite moments into something you feel.',
+    tags: ['Rhythm', 'Color grading', 'Sound sync', 'Visual effects'],
   },
   {
-    title: 'یادگیری مداوم',
-    desc: 'هر روز یه قدم تازه، از ابزارها تا زبان تصویر.',
-    tag: 'Learning',
+    title: 'Motion Design',
+    file: 'motion-design.window',
+    icon: '◐',
+    href: `${base}motion-design/`,
+    desc: 'Making graphics move with intention: kinetic typography, transitions and animated shapes that tell the story.',
+    tags: ['Kinetic type', 'Transitions', 'Animation', 'Composition'],
+  },
+  {
+    title: 'Past Work',
+    file: 'archive.window',
+    icon: '▤',
+    href: `${base}work/`,
+    desc: 'The archive: a growing collection of finished pieces and experiments from my journey so far.',
+    tags: ['Projects', 'Experiments', 'Edits', 'Renders'],
   },
 ];
 ---
 
-<!doctype html>
-<html lang="fa" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="سایت شخصی میلاد، هنرمند سه‌بعدی و تدوینگر انیمه" />
-    <title>میلاد | هنرمند سه‌بعدی و تدوینگر انیمه</title>
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-  </head>
-  <body>
-    <div class="glow" aria-hidden="true"></div>
+<BaseLayout
+  title="Milad | 3D Artist, Anime Editor & Motion Designer"
+  description="Portfolio of Milad, a 3D artist, anime editor and motion designer building worlds and cutting stories frame by frame."
+>
+  <section class="hero">
+    <div>
+      <p class="kicker">3D Artist · Anime Editor · Motion Designer</p>
+      <h1>Worlds built in <span class="grad">3D</span>.<br />Stories cut frame by frame.</h1>
+      <p class="lead">
+        I'm Milad. I shape empty space into scenes as a 3D artist, and I turn raw anime footage into edits with rhythm
+        as an editor. Somewhere between those two, motion design became another way to make ideas move.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#windows">Explore the work ↓</a>
+        <a class="btn btn-ghost" href="#about">Get to know me</a>
+      </div>
+    </div>
 
-    <header class="nav">
-      <span class="brand">میلاد<span class="dot">.</span></span>
-      <nav>
-        <a href="#works">کارها</a>
-        <a href="#about">درباره من</a>
-      </nav>
-    </header>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="ring one"></div>
+      <div class="ring two"></div>
+      <div class="orb"></div>
+      <span class="chip-float chip-a">3D · Render</span>
+      <span class="chip-float chip-b">Anime · Edit</span>
+      <span class="chip-float chip-c">Motion</span>
+    </div>
+  </section>
 
-    <main>
-      <section class="hero">
-        <p class="eyebrow">۳D ARTIST &amp; ANIME EDITOR</p>
-        <h1>دنیا رو با <span class="grad">سه‌بعدی</span> و <span class="grad">ادیت</span> می‌سازم.</h1>
-        <p class="lead">
-          سلام، من میلادم. صحنه‌های سه‌بعدی می‌سازم و انیمه‌ها رو طوری تدوین می‌کنم که حسش رو
-          حس کنی. این اولین قدم سایت منه.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="#works">کارهام رو ببین</a>
-          <a class="btn ghost" href="#about">بیشتر آشنا شو</a>
-        </div>
-      </section>
+  <section class="section" id="windows">
+    <div class="section-head">
+      <div>
+        <p class="section-label">Open a window</p>
+        <h2>Pick a door. Step inside.</h2>
+      </div>
+      <p class="section-note">
+        Every window opens into its own room: what I do there and the projects I've been building.
+      </p>
+    </div>
 
-      <section id="works" class="works">
-        <h2>چی‌کار می‌کنم؟</h2>
-        <div class="cards">
-          {works.map((w) => (
-            <article class="card">
-              <span class="tag">{w.tag}</span>
-              <h3>{w.title}</h3>
-              <p>{w.desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+    <div class="windows">
+      {windows.map((w) => (
+        <a class="window" href={w.href} aria-label={`Open ${w.title}`}>
+          <div class="window-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="window-title">{w.file}</span>
+          </div>
+          <div class="window-body">
+            <div class="window-icon" aria-hidden="true">{w.icon}</div>
+            <h3>{w.title}</h3>
+            <p>{w.desc}</p>
+            <div class="tags">
+              {w.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+            <div class="open-line">Open window <span class="arrow">→</span></div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
 
-      <section id="about" class="about">
-        <h2>درباره من</h2>
-        <p>
-          عاشق ساختن و یادگیریم. اینجا قراره نمونه‌کارها، تمرین‌ها و مسیر رشد من رو ببینی.
-          به‌زودی بخش نمونه‌کارها هم کامل‌تر می‌شه.
-        </p>
-      </section>
-    </main>
+  <section class="about" id="about">
+    <div>
+      <p class="section-label">More about me</p>
+      <h2>A little room for the person behind the screens.</h2>
+      <div class="skill-cloud">
+        <span>3D modeling</span>
+        <span>Scene building</span>
+        <span>Lighting</span>
+        <span>Rendering</span>
+        <span>Video editing</span>
+        <span>Color</span>
+        <span>Sound &amp; rhythm</span>
+        <span>Motion graphics</span>
+      </div>
+    </div>
 
-    <footer>
-      <p>ساخته‌شده با <span class="heart">♥</span> و Astro</p>
-    </footer>
-
-    <style is:global>
-      :root {
-        --bg: #0b0d17;
-        --card: rgba(255, 255, 255, 0.05);
-        --text: #eef0ff;
-        --muted: #9aa0c3;
-        --accent: #7c5cff;
-        --accent2: #ff5ca8;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--bg);
-        color: var(--text);
-        font-family: 'Segoe UI', Tahoma, 'Vazirmatn', sans-serif;
-        line-height: 1.9;
-        overflow-x: hidden;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-    </style>
-
-    <style>
-      .glow {
-        position: fixed;
-        inset: -20% -10%;
-        z-index: -1;
-        background:
-          radial-gradient(circle at 25% 20%, rgba(124, 92, 255, 0.35), transparent 45%),
-          radial-gradient(circle at 80% 70%, rgba(255, 92, 168, 0.25), transparent 45%);
-        filter: blur(20px);
-      }
-
-      .nav {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 28px 24px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .brand {
-        font-size: 1.35rem;
-        font-weight: 800;
-        letter-spacing: 0.5px;
-      }
-
-      .dot {
-        color: var(--accent2);
-      }
-
-      nav {
-        display: flex;
-        gap: 22px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      nav a:hover {
-        color: var(--text);
-      }
-
-      main {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      .hero {
-        padding: 70px 0 60px;
-        max-width: 760px;
-      }
-
-      .eyebrow {
-        color: var(--accent2);
-        letter-spacing: 3px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        margin: 0 0 14px;
-      }
-
-      h1 {
-        font-size: clamp(2.2rem, 6vw, 4.2rem);
-        line-height: 1.4;
-        margin: 0 0 20px;
-        font-weight: 900;
-      }
-
-      .grad {
-        background: linear-gradient(120deg, var(--accent), var(--accent2));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .lead {
-        color: var(--muted);
-        font-size: 1.1rem;
-        max-width: 600px;
-      }
-
-      .actions {
-        display: flex;
-        gap: 14px;
-        margin-top: 32px;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        padding: 13px 26px;
-        border-radius: 14px;
-        font-weight: 700;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-      }
-
-      .btn:hover {
-        transform: translateY(-2px);
-      }
-
-      .primary {
-        background: linear-gradient(120deg, var(--accent), var(--accent2));
-        color: #fff;
-        box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
-      }
-
-      .ghost {
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        color: var(--muted);
-      }
-
-      section h2 {
-        font-size: 1.7rem;
-        margin: 0 0 24px;
-      }
-
-      .works {
-        padding: 30px 0 40px;
-      }
-
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 18px;
-      }
-
-      .card {
-        background: var(--card);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 22px;
-        padding: 26px 24px;
-        backdrop-filter: blur(6px);
-        transition: transform 0.25s ease, border-color 0.25s ease;
-      }
-
-      .card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(124, 92, 255, 0.5);
-      }
-
-      .tag {
-        display: inline-block;
-        font-size: 0.75rem;
-        letter-spacing: 1px;
-        color: var(--accent2);
-        background: rgba(255, 92, 168, 0.1);
-        padding: 3px 12px;
-        border-radius: 999px;
-        margin-bottom: 12px;
-      }
-
-      .card h3 {
-        margin: 0 0 8px;
-        font-size: 1.2rem;
-      }
-
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .about {
-        padding: 30px 0 70px;
-        max-width: 720px;
-      }
-
-      .about p {
-        color: var(--muted);
-        font-size: 1.05rem;
-      }
-
-      footer {
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
-        text-align: center;
-        padding: 26px 16px;
-        color: var(--muted);
-        font-size: 0.85rem;
-      }
-
-      .heart {
-        color: var(--accent2);
-      }
-    </style>
-  </body>
-</html>
+    <div class="about-copy">
+      <p>
+        Hi, I'm <strong>Milad</strong>. I'm a creator who fell in love with making things that look and feel alive.
+        Some days that means building a 3D scene and tuning the light until it sets a mood. Other days it means
+        cutting anime clips to the beat and finding the exact frame where the emotion lands.
+      </p>
+      <p>
+        I'm also learning and experimenting with <strong>motion design</strong>, because movement is what ties 3D,
+        editing and graphics together. My goal is simple: keep getting better, keep making more, and keep pushing
+        each piece a step further than the last.
+      </p>
+      <p>
+        This site is my portfolio-in-progress: a place to keep the work I'm proud of, the experiments that taught me
+        something, and everything I'm building next.
+      </p>
+      <div class="facts">
+        <div class="fact"><b>3D Art</b><span>Scenes, worlds and renders</span></div>
+        <div class="fact"><b>Anime Edits</b><span>Mood, rhythm and impact</span></div>
+        <div class="fact"><b>Motion</b><span>Design that moves</span></div>
+        <div class="fact"><b>Always learning</b><span>One project at a time</span></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

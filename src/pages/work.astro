@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Past Work | Milad"
+  description="The archive of Milad's finished pieces and experiments in 3D, editing and motion design."
+  active="work"
+>
+  <section class="sub-hero">
+    <a class="back-link" href={base}>← Back home</a>
+    <p class="kicker">Window 04 · Archive</p>
+    <h1>Everything I've made, <span class="grad">so far</span>.</h1>
+    <p class="lead">
+      A growing archive of finished pieces and experiments across 3D art, anime editing and motion design. Each slot
+      below is ready for a project: a preview, a few words about the process and what it taught me.
+    </p>
+  </section>
+
+  <section class="slots-section">
+    <p class="section-label">Archive</p>
+    <h2>All projects</h2>
+    <div class="slots">
+      <article class="slot">
+        <div class="slot-visual">3D project · preview coming soon</div>
+        <div class="slot-body">
+          <h3>3D Project 01</h3>
+          <p>Category: 3D Art. Add a render, the tools used and a short breakdown.</p>
+        </div>
+      </article>
+      <article class="slot">
+        <div class="slot-visual">Anime edit · preview coming soon</div>
+        <div class="slot-body">
+          <h3>Anime Edit 01</h3>
+          <p>Category: Anime Editing. Add the clip, its pacing style and the story behind the cut.</p>
+        </div>
+      </article>
+      <article class="slot">
+        <div class="slot-visual">Motion study · preview coming soon</div>
+        <div class="slot-body">
+          <h3>Motion Study 01</h3>
+          <p>Category: Motion Design. Add an animated preview and what the experiment explores.</p>
+        </div>
+      </article>
+      <article class="slot">
+        <div class="slot-visual">Experiment · preview coming soon</div>
+        <div class="slot-body">
+          <h3>Experiment 01</h3>
+          <p>Category: Experiment. Anything that pushed my skills forward.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
