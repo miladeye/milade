@@ -1,56 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHome, normalizeBase, renderAccent } from '../lib/content';
 
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-
-const windows = [
-  {
-    title: '3D Art',
-    file: '3d-art.window',
-    icon: '◈',
-    href: `${base}3d/`,
-    desc: 'Building scenes from nothing: modeling, materials, lighting and renders with depth, mood and a point of view.',
-    tags: ['Modeling', 'Look development', 'Lighting', 'Rendering'],
-  },
-  {
-    title: 'Anime Editing',
-    file: 'anime-editing.window',
-    icon: '✂',
-    href: `${base}editing/`,
-    desc: 'Cutting anime to its heartbeat. Rhythm, color, sound and effects that turn favorite moments into something you feel.',
-    tags: ['Rhythm', 'Color grading', 'Sound sync', 'Visual effects'],
-  },
-  {
-    title: 'Motion Design',
-    file: 'motion-design.window',
-    icon: '◐',
-    href: `${base}motion-design/`,
-    desc: 'Making graphics move with intention: kinetic typography, transitions and animated shapes that tell the story.',
-    tags: ['Kinetic type', 'Transitions', 'Animation', 'Composition'],
-  },
-  {
-    title: 'Past Work',
-    file: 'archive.window',
-    icon: '▤',
-    href: `${base}work/`,
-    desc: 'The archive: a growing collection of finished pieces and experiments from my journey so far.',
-    tags: ['Projects', 'Experiments', 'Edits', 'Renders'],
-  },
-];
+const base = normalizeBase(import.meta.env.BASE_URL);
+const home = getHome();
 ---
 
-<BaseLayout
-  title="Milad | 3D Artist, Anime Editor & Motion Designer"
-  description="Portfolio of Milad, a 3D artist, anime editor and motion designer building worlds and cutting stories frame by frame."
->
+<BaseLayout title={home.seoTitle} description={home.seoDescription}>
   <section class="hero">
     <div>
-      <p class="kicker">3D Artist · Anime Editor · Motion Designer</p>
-      <h1>Worlds built in <span class="grad">3D</span>.<br />Stories cut frame by frame.</h1>
-      <p class="lead">
-        I'm Milad. I shape empty space into scenes as a 3D artist, and I turn raw anime footage into edits with rhythm
-        as an editor. Somewhere between those two, motion design became another way to make ideas move.
-      </p>
+      <p class="kicker">{home.kicker}</p>
+      <h1 set:html={renderAccent(home.heroTitle)} />
+      <p class="lead">{home.heroLead}</p>
       <div class="actions">
         <a class="btn btn-primary" href="#windows">Explore the work ↓</a>
         <a class="btn btn-ghost" href="#about">Get to know me</a>
@@ -79,8 +40,8 @@ const windows = [
     </div>
 
     <div class="windows">
-      {windows.map((w) => (
-        <a class="window" href={w.href} aria-label={`Open ${w.title}`}>
+      {home.windows.map((w) => (
+        <a class="window" href={`${base}${w.slug}/`} aria-label={`Open ${w.title}`}>
           <div class="window-bar">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
@@ -90,9 +51,9 @@ const windows = [
           <div class="window-body">
             <div class="window-icon" aria-hidden="true">{w.icon}</div>
             <h3>{w.title}</h3>
-            <p>{w.desc}</p>
+            <p>{w.description}</p>
             <div class="tags">
-              {w.tags.map((t) => <span class="tag">{t}</span>)}
+              {w.tags.map((tag) => <span class="tag">{tag}</span>)}
             </div>
             <div class="open-line">Open window <span class="arrow">→</span></div>
           </div>
@@ -103,40 +64,19 @@ const windows = [
 
   <section class="about" id="about">
     <div>
-      <p class="section-label">More about me</p>
-      <h2>A little room for the person behind the screens.</h2>
+      <p class="section-label">{home.aboutLabel}</p>
+      <h2>{home.aboutTitle}</h2>
       <div class="skill-cloud">
-        <span>3D modeling</span>
-        <span>Scene building</span>
-        <span>Lighting</span>
-        <span>Rendering</span>
-        <span>Video editing</span>
-        <span>Color</span>
-        <span>Sound &amp; rhythm</span>
-        <span>Motion graphics</span>
+        {home.aboutSkills.map((skill) => <span>{skill}</span>)}
       </div>
     </div>
 
     <div class="about-copy">
-      <p>
-        Hi, I'm <strong>Milad</strong>. I'm a creator who fell in love with making things that look and feel alive.
-        Some days that means building a 3D scene and tuning the light until it sets a mood. Other days it means
-        cutting anime clips to the beat and finding the exact frame where the emotion lands.
-      </p>
-      <p>
-        I'm also learning and experimenting with <strong>motion design</strong>, because movement is what ties 3D,
-        editing and graphics together. My goal is simple: keep getting better, keep making more, and keep pushing
-        each piece a step further than the last.
-      </p>
-      <p>
-        This site is my portfolio-in-progress: a place to keep the work I'm proud of, the experiments that taught me
-        something, and everything I'm building next.
-      </p>
+      {home.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
       <div class="facts">
-        <div class="fact"><b>3D Art</b><span>Scenes, worlds and renders</span></div>
-        <div class="fact"><b>Anime Edits</b><span>Mood, rhythm and impact</span></div>
-        <div class="fact"><b>Motion</b><span>Design that moves</span></div>
-        <div class="fact"><b>Always learning</b><span>One project at a time</span></div>
+        {home.aboutFacts.map((fact) => (
+          <div class="fact"><b>{fact.title}</b><span>{fact.text}</span></div>
+        ))}
       </div>
     </div>
   </section>

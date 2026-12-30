@@ -1,55 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const base = import.meta.env.BASE_URL;
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { getPage, getProjects, normalizeBase, renderAccent } from '../lib/content';
+
+const slug = '3d';
+const base = normalizeBase(import.meta.env.BASE_URL);
+const page = getPage(slug);
+const projects = getProjects(slug);
 ---
 
-<BaseLayout
-  title="3D Art | Milad"
-  description="3D art by Milad: modeling, look development, lighting and rendering."
-  active="3d"
->
+<BaseLayout title={page.seoTitle} description={page.seoDescription} active={slug}>
   <section class="sub-hero">
     <a class="back-link" href={base}>← Back home</a>
-    <p class="kicker">Window 01 · 3D Art</p>
-    <h1>Building worlds that feel <span class="grad">real</span>.</h1>
-    <p class="lead">
-      In 3D I start with nothing and keep adding until a scene has weight and atmosphere. I enjoy every stage:
-      shaping the forms, choosing materials, placing lights and watching a render finally come alive.
-    </p>
-    <div class="focus-grid">
-      <div class="focus-item">
-        <h3>Modeling</h3>
-        <p>Shaping objects and environments with clean forms and strong silhouettes.</p>
+    <p class="kicker">{page.kicker}</p>
+    <h1 set:html={renderAccent(page.heading)} />
+    <p class="lead">{page.lead}</p>
+    {page.focus.length > 0 && (
+      <div class="focus-grid">
+        {page.focus.map((item) => (
+          <div class="focus-item">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
       </div>
-      <div class="focus-item">
-        <h3>Light &amp; Material</h3>
-        <p>Using light, color and texture to set the mood of a scene.</p>
-      </div>
-      <div class="focus-item">
-        <h3>Rendering</h3>
-        <p>Turning a rough scene into a finished frame with depth and polish.</p>
-      </div>
-    </div>
+    )}
   </section>
 
   <section class="slots-section">
-    <p class="section-label">Selected projects</p>
-    <h2>3D work</h2>
-    <div class="slots">
-      <article class="slot">
-        <div class="slot-visual">Project preview coming soon</div>
-        <div class="slot-body">
-          <h3>Project 01</h3>
-          <p>Space reserved for a featured 3D piece. Add the renders and a short story behind them.</p>
-        </div>
-      </article>
-      <article class="slot">
-        <div class="slot-visual">Project preview coming soon</div>
-        <div class="slot-body">
-          <h3>Project 02</h3>
-          <p>Space reserved for an environment or character study.</p>
-        </div>
-      </article>
-    </div>
+    <p class="section-label">{page.projectsLabel}</p>
+    <h2>{page.projectsTitle}</h2>
+    <ProjectGrid projects={projects} base={base} />
   </section>
 </BaseLayout>

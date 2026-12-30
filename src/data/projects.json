@@ -1,0 +1,65 @@
+[
+  {
+    "title": "3D Project 01",
+    "category": "3D Art",
+    "description": "Space reserved for a featured 3D piece. Add the renders and a short story behind them.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  },
+  {
+    "title": "3D Project 02",
+    "category": "3D Art",
+    "description": "Space reserved for an environment or character study.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  },
+  {
+    "title": "Anime Edit 01",
+    "category": "Anime Editing",
+    "description": "Space reserved for a featured anime edit.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  },
+  {
+    "title": "Anime Edit 02",
+    "category": "Anime Editing",
+    "description": "Space reserved for another edit or short-form clip.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  },
+  {
+    "title": "Motion Study 01",
+    "category": "Motion Design",
+    "description": "Space reserved for a kinetic typography piece.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  },
+  {
+    "title": "Motion Study 02",
+    "category": "Motion Design",
+    "description": "Space reserved for a transition or graphic animation study.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  },
+  {
+    "title": "Experiment 01",
+    "category": "Experiment",
+    "description": "Space reserved for an experiment that pushed my skills forward.",
+    "image": "",
+    "imageAlt": "",
+    "link": "",
+    "linkLabel": "Open project"
+  }
+]

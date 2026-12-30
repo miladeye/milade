@@ -1,0 +1,23 @@
+{
+  "seoTitle": "3D Art | milade",
+  "seoDescription": "3D art by milade: modeling, look development, lighting and rendering.",
+  "kicker": "Window 01 · 3D Art",
+  "heading": "Building worlds that feel ==real==.",
+  "lead": "In 3D I start with nothing and keep adding until a scene has weight and atmosphere. I enjoy every stage: shaping the forms, choosing materials, placing lights and watching a render finally come alive.",
+  "focus": [
+    {
+      "title": "Modeling",
+      "text": "Shaping objects and environments with clean forms and strong silhouettes."
+    },
+    {
+      "title": "Light & Material",
+      "text": "Using light, color and texture to set the mood of a scene."
+    },
+    {
+      "title": "Rendering",
+      "text": "Turning a rough scene into a finished frame with depth and polish."
+    }
+  ],
+  "projectsLabel": "Selected projects",
+  "projectsTitle": "3D work"
+}

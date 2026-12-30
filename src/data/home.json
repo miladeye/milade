@@ -1,0 +1,64 @@
+{
+  "seoTitle": "milade | 3D Artist, Anime Editor & Motion Designer",
+  "seoDescription": "Portfolio of milade, a 3D artist, anime editor and motion designer building worlds and cutting stories frame by frame.",
+  "kicker": "3D Artist · Anime Editor · Motion Designer",
+  "heroTitle": "Worlds built in ==3D==.\nStories cut frame by frame.",
+  "heroLead": "I'm milade. I shape empty space into scenes as a 3D artist, and I turn raw anime footage into edits with rhythm as an editor. Somewhere between those two, motion design became another way to make ideas move.",
+  "windows": [
+    {
+      "title": "3D Art",
+      "file": "3d-art.window",
+      "icon": "◈",
+      "slug": "3d",
+      "description": "Building scenes from nothing: modeling, materials, lighting and renders with depth, mood and a point of view.",
+      "tags": ["Modeling", "Look development", "Lighting", "Rendering"]
+    },
+    {
+      "title": "Anime Editing",
+      "file": "anime-editing.window",
+      "icon": "✂",
+      "slug": "editing",
+      "description": "Cutting anime to its heartbeat. Rhythm, color, sound and effects that turn favorite moments into something you feel.",
+      "tags": ["Rhythm", "Color grading", "Sound sync", "Visual effects"]
+    },
+    {
+      "title": "Motion Design",
+      "file": "motion-design.window",
+      "icon": "◐",
+      "slug": "motion-design",
+      "description": "Making graphics move with intention: kinetic typography, transitions and animated shapes that tell the story.",
+      "tags": ["Kinetic type", "Transitions", "Animation", "Composition"]
+    },
+    {
+      "title": "Past Work",
+      "file": "archive.window",
+      "icon": "▤",
+      "slug": "work",
+      "description": "The archive: a growing collection of finished pieces and experiments from my journey so far.",
+      "tags": ["Projects", "Experiments", "Edits", "Renders"]
+    }
+  ],
+  "aboutLabel": "More about me",
+  "aboutTitle": "A little room for the person behind the screens.",
+  "aboutSkills": [
+    "3D modeling",
+    "Scene building",
+    "Lighting",
+    "Rendering",
+    "Video editing",
+    "Color",
+    "Sound & rhythm",
+    "Motion graphics"
+  ],
+  "aboutParagraphs": [
+    "Hi, I'm milade. I'm a creator who fell in love with making things that look and feel alive. Some days that means building a 3D scene and tuning the light until it sets a mood. Other days it means cutting anime clips to the beat and finding the exact frame where the emotion lands.",
+    "I'm also learning and experimenting with motion design, because movement is what ties 3D, editing and graphics together. My goal is simple: keep getting better, keep making more, and keep pushing each piece a step further than the last.",
+    "This site is my portfolio-in-progress: a place to keep the work I'm proud of, the experiments that taught me something, and everything I'm building next."
+  ],
+  "aboutFacts": [
+    { "title": "3D Art", "text": "Scenes, worlds and renders" },
+    { "title": "Anime Edits", "text": "Mood, rhythm and impact" },
+    { "title": "Motion", "text": "Design that moves" },
+    { "title": "Always learning", "text": "One project at a time" }
+  ]
+}

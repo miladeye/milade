@@ -1,0 +1,288 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/data/home.json
+    fields:
+      - name: seoTitle
+        label: Browser tab title
+        type: string
+        required: true
+      - name: seoDescription
+        label: Search description
+        type: text
+      - name: kicker
+        label: Small line above the headline
+        type: string
+      - name: heroTitle
+        label: Main headline
+        type: text
+        required: true
+        description: "Wrap words in ==double equals== to give them the gradient color. Press Enter for a line break."
+      - name: heroLead
+        label: Intro paragraph
+        type: text
+      - name: windows
+        label: Window cards
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: file
+            label: Window bar text
+            type: string
+          - name: icon
+            type: string
+          - name: slug
+            label: Opens this page
+            type: select
+            options:
+              values:
+                - label: 3D Art
+                  value: 3d
+                - label: Anime Editing
+                  value: editing
+                - label: Motion Design
+                  value: motion-design
+                - label: Past Work
+                  value: work
+          - name: description
+            type: text
+          - name: tags
+            type: string
+            list: true
+      - name: aboutLabel
+        label: About section small heading
+        type: string
+      - name: aboutTitle
+        label: About heading
+        type: string
+      - name: aboutSkills
+        label: Skills
+        type: string
+        list: true
+      - name: aboutParagraphs
+        label: About paragraphs
+        type: text
+        list: true
+      - name: aboutFacts
+        label: Quick facts
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: string
+
+  - name: page-3d
+    label: 3D Art page
+    type: file
+    path: src/data/pages/3d.json
+    fields:
+      - name: seoTitle
+        label: Browser tab title
+        type: string
+        required: true
+      - name: seoDescription
+        label: Search description
+        type: text
+      - name: kicker
+        type: string
+      - name: heading
+        type: text
+        required: true
+        description: "Wrap words in ==double equals== to give them the gradient color."
+      - name: lead
+        type: text
+      - name: focus
+        label: What I do here
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: text
+      - name: projectsLabel
+        label: Projects small heading
+        type: string
+      - name: projectsTitle
+        label: Projects heading
+        type: string
+
+  - name: page-editing
+    label: Anime Editing page
+    type: file
+    path: src/data/pages/editing.json
+    fields:
+      - name: seoTitle
+        label: Browser tab title
+        type: string
+        required: true
+      - name: seoDescription
+        label: Search description
+        type: text
+      - name: kicker
+        type: string
+      - name: heading
+        type: text
+        required: true
+        description: "Wrap words in ==double equals== to give them the gradient color."
+      - name: lead
+        type: text
+      - name: focus
+        label: What I do here
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: text
+      - name: projectsLabel
+        label: Projects small heading
+        type: string
+      - name: projectsTitle
+        label: Projects heading
+        type: string
+
+  - name: page-motion-design
+    label: Motion Design page
+    type: file
+    path: src/data/pages/motion-design.json
+    fields:
+      - name: seoTitle
+        label: Browser tab title
+        type: string
+        required: true
+      - name: seoDescription
+        label: Search description
+        type: text
+      - name: kicker
+        type: string
+      - name: heading
+        type: text
+        required: true
+        description: "Wrap words in ==double equals== to give them the gradient color."
+      - name: lead
+        type: text
+      - name: focus
+        label: What I do here
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: text
+      - name: projectsLabel
+        label: Projects small heading
+        type: string
+      - name: projectsTitle
+        label: Projects heading
+        type: string
+
+  - name: page-work
+    label: Past Work page
+    type: file
+    path: src/data/pages/work.json
+    fields:
+      - name: seoTitle
+        label: Browser tab title
+        type: string
+        required: true
+      - name: seoDescription
+        label: Search description
+        type: text
+      - name: kicker
+        type: string
+      - name: heading
+        type: text
+        required: true
+        description: "Wrap words in ==double equals== to give them the gradient color."
+      - name: lead
+        type: text
+      - name: focus
+        label: What I do here (leave empty to hide)
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: text
+      - name: projectsLabel
+        label: Projects small heading
+        type: string
+      - name: projectsTitle
+        label: Projects heading
+        type: string
+
+  - name: projects
+    label: Projects
+    type: file
+    path: src/data/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - 3D Art
+            - Anime Editing
+            - Motion Design
+            - Experiment
+      - name: description
+        type: text
+      - name: image
+        label: Cover image
+        type: image
+        description: "Upload a JPG, PNG, WebP or GIF. Leave empty for a placeholder."
+        options:
+          extensions: [jpg, jpeg, png, webp, gif, avif]
+      - name: imageAlt
+        label: Image description
+        type: string
+        description: "A short description of the image for accessibility and search engines."
+      - name: link
+        label: Project link
+        type: string
+        description: "Paste a full URL (for example a YouTube, Instagram or ArtStation link). Leave empty to hide the button."
+      - name: linkLabel
+        label: Link button text
+        type: string
+        default: Open project
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/data/settings.json
+    fields:
+      - name: brand
+        label: Site name
+        type: string
+        required: true
+      - name: footerText
+        label: Footer line
+        type: string
+      - name: footerTags
+        label: Footer services line
+        type: string

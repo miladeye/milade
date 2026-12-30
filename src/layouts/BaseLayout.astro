@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { getSettings, normalizeBase } from '../lib/content';
 
 interface Props {
   title: string;
@@ -8,7 +9,8 @@ interface Props {
 }
 
 const { title, description, active = 'home' } = Astro.props;
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const settings = getSettings();
+const base = normalizeBase(import.meta.env.BASE_URL);
 
 const nav = [
   { id: 'home', label: 'Home', href: base },
@@ -33,7 +35,7 @@ const nav = [
     <div class="ambient" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="brand" href={base}>Milad<span>.</span></a>
+      <a class="brand" href={base}>{settings.brand}<span>.</span></a>
       <nav class="site-nav" aria-label="Main">
         {nav.map((item) => (
           <a href={item.href} class={active === item.id ? 'active' : undefined}>{item.label}</a>
@@ -46,8 +48,8 @@ const nav = [
     </main>
 
     <footer class="site-footer">
-      <span>© 2026 Milad. Built with <span class="heart">♥</span> and Astro.</span>
-      <span>3D art · Anime editing · Motion design</span>
+      <span>© {new Date().getFullYear()} {settings.brand}. {settings.footerText}</span>
+      <span>{settings.footerTags}</span>
     </footer>
   </body>
 </html>

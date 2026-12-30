@@ -1,0 +1,47 @@
+---
+import { assetUrl, type Project } from '../lib/content';
+
+interface Props {
+  projects: Project[];
+  base: string;
+  showCategory?: boolean;
+}
+
+const { projects, base, showCategory = false } = Astro.props;
+---
+
+{
+  projects.length > 0 ? (
+    <div class="slots">
+      {projects.map((project) => (
+        <article class="slot">
+          {project.image ? (
+            <div class="slot-visual slot-visual-image">
+              <img
+                src={assetUrl(project.image, base)}
+                alt={project.imageAlt || project.title}
+                loading="lazy"
+              />
+            </div>
+          ) : (
+            <div class="slot-visual">
+              <span>Preview coming soon</span>
+            </div>
+          )}
+          <div class="slot-body">
+            {showCategory && project.category && <span class="slot-category">{project.category}</span>}
+            <h3>{project.title}</h3>
+            {project.description && <p>{project.description}</p>}
+            {project.link && (
+              <a class="slot-link" href={project.link} target="_blank" rel="noopener noreferrer">
+                {project.linkLabel || 'Open project'} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <p class="empty-note">Nothing published here yet. New projects will show up as soon as they are added in the panel.</p>
+  )
+}
