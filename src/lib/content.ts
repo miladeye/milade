@@ -31,11 +31,11 @@ export type PageContent = {
 export type Project = {
   title: string;
   category: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  link: string;
-  linkLabel: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  link?: string;
+  linkLabel?: string;
 };
 
 const pages: Record<string, PageContent> = {
@@ -75,7 +75,7 @@ export function normalizeBase(base: string): string {
   return withLeadingSlash.endsWith('/') ? withLeadingSlash : `${withLeadingSlash}/`;
 }
 
-export function assetUrl(path: string, base: string): string {
+export function assetUrl(path: string | undefined, base: string): string {
   if (!path) return '';
   if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:')) return path;
   return `${normalizeBase(base)}${path.replace(/^\/+/, '')}`;

@@ -251,6 +251,7 @@ content:
             - Motion Design
             - Experiment
       - name: description
+        label: Description
         type: text
       - name: image
         label: Cover image
