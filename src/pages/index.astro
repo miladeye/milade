@@ -1,0 +1,299 @@
+---
+const base = import.meta.env.BASE_URL;
+const works = [
+  {
+    title: 'هنر سه‌بعدی',
+    desc: 'مدل‌سازی، متریال و رندر صحنه‌هایی که توی ذهنمه.',
+    tag: '3D Art',
+  },
+  {
+    title: 'تدوین انیمه',
+    desc: 'ادیت ریتمیک، رنگ و جلوه‌هایی که صحنه رو زنده می‌کنه.',
+    tag: 'Anime Edit',
+  },
+  {
+    title: 'یادگیری مداوم',
+    desc: 'هر روز یه قدم تازه، از ابزارها تا زبان تصویر.',
+    tag: 'Learning',
+  },
+];
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="سایت شخصی میلاد، هنرمند سه‌بعدی و تدوینگر انیمه" />
+    <title>میلاد | هنرمند سه‌بعدی و تدوینگر انیمه</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="nav">
+      <span class="brand">میلاد<span class="dot">.</span></span>
+      <nav>
+        <a href="#works">کارها</a>
+        <a href="#about">درباره من</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">۳D ARTIST &amp; ANIME EDITOR</p>
+        <h1>دنیا رو با <span class="grad">سه‌بعدی</span> و <span class="grad">ادیت</span> می‌سازم.</h1>
+        <p class="lead">
+          سلام، من میلادم. صحنه‌های سه‌بعدی می‌سازم و انیمه‌ها رو طوری تدوین می‌کنم که حسش رو
+          حس کنی. این اولین قدم سایت منه.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#works">کارهام رو ببین</a>
+          <a class="btn ghost" href="#about">بیشتر آشنا شو</a>
+        </div>
+      </section>
+
+      <section id="works" class="works">
+        <h2>چی‌کار می‌کنم؟</h2>
+        <div class="cards">
+          {works.map((w) => (
+            <article class="card">
+              <span class="tag">{w.tag}</span>
+              <h3>{w.title}</h3>
+              <p>{w.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <h2>درباره من</h2>
+        <p>
+          عاشق ساختن و یادگیریم. اینجا قراره نمونه‌کارها، تمرین‌ها و مسیر رشد من رو ببینی.
+          به‌زودی بخش نمونه‌کارها هم کامل‌تر می‌شه.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>ساخته‌شده با <span class="heart">♥</span> و Astro</p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #0b0d17;
+        --card: rgba(255, 255, 255, 0.05);
+        --text: #eef0ff;
+        --muted: #9aa0c3;
+        --accent: #7c5cff;
+        --accent2: #ff5ca8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', Tahoma, 'Vazirmatn', sans-serif;
+        line-height: 1.9;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    </style>
+
+    <style>
+      .glow {
+        position: fixed;
+        inset: -20% -10%;
+        z-index: -1;
+        background:
+          radial-gradient(circle at 25% 20%, rgba(124, 92, 255, 0.35), transparent 45%),
+          radial-gradient(circle at 80% 70%, rgba(255, 92, 168, 0.25), transparent 45%);
+        filter: blur(20px);
+      }
+
+      .nav {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      .dot {
+        color: var(--accent2);
+      }
+
+      nav {
+        display: flex;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      nav a:hover {
+        color: var(--text);
+      }
+
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 70px 0 60px;
+        max-width: 760px;
+      }
+
+      .eyebrow {
+        color: var(--accent2);
+        letter-spacing: 3px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin: 0 0 14px;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 6vw, 4.2rem);
+        line-height: 1.4;
+        margin: 0 0 20px;
+        font-weight: 900;
+      }
+
+      .grad {
+        background: linear-gradient(120deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 32px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 13px 26px;
+        border-radius: 14px;
+        font-weight: 700;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .primary {
+        background: linear-gradient(120deg, var(--accent), var(--accent2));
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+      }
+
+      .ghost {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: var(--muted);
+      }
+
+      section h2 {
+        font-size: 1.7rem;
+        margin: 0 0 24px;
+      }
+
+      .works {
+        padding: 30px 0 40px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        padding: 26px 24px;
+        backdrop-filter: blur(6px);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(124, 92, 255, 0.5);
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        color: var(--accent2);
+        background: rgba(255, 92, 168, 0.1);
+        padding: 3px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .about {
+        padding: 30px 0 70px;
+        max-width: 720px;
+      }
+
+      .about p {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: center;
+        padding: 26px 16px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .heart {
+        color: var(--accent2);
+      }
+    </style>
+  </body>
+</html>
